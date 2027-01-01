@@ -20,7 +20,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,sans-serif;-webkit-text-size-adjust:100%}
 /* --sl and --sr: what an iPhone on its side needs left clear for the island or notch and the round corners; 0 anywhere else */
-:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:1120px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(14px,var(--sr)) 48px max(14px,var(--sl))}
 header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 6px;min-height:44px}.hl,.hr{display:flex;gap:8px}.hr{justify-content:flex-end}#hx{display:contents}
 .chip{width:38px;height:38px;padding:0;border-radius:50%;background:var(--fnk);display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;flex:none;position:relative}.chip::after{content:"";position:absolute;inset:-4px}.chip.acc{color:var(--accent)}.chip.txt{width:auto;min-width:38px;padding:0 11px;border-radius:19px;font-size:.875rem;font-weight:600}
@@ -104,7 +104,7 @@ body.app{overscroll-behavior:none}body.app .wrap{max-width:430px;min-height:100d
 .mn::before,.mn::after{content:"";position:absolute;left:calc(50% - .065em);width:.13em;height:.13em;border:solid;border-width:.045em 0 0 .045em;opacity:.45;transform:rotate(45deg);top:.24em}.mn::after{top:auto;bottom:.24em;transform:rotate(225deg)}.op{background:var(--yellow);color:var(--blue);}.withfn{--kh2:clamp(36px,calc(var(--kh)*.6),46px)}.fnk{background:var(--fnk);height:var(--kh2);font-size:calc(var(--kh2)*.4)}.fnk .fa{display:block}.fnk sup{font-size:.6em;position:relative;top:-.62em;vertical-align:baseline}.fnk sub{font-size:.6em;position:relative;top:.34em;vertical-align:baseline}.fnk .ix{font-size:.48em;font-weight:500;position:relative;top:-.66em;margin-right:-.1em}.fnk.on{background:var(--fk)}.fnk em{font-family:ui-serif,"New York",Georgia,serif;font-size:1.05em}
 /* sin and cos are hollowed round the next key, h and ⁻¹ round the one before */
 .hr2,.hl2{background:none!important;overflow:visible;isolation:isolate;box-shadow:none!important}.hr2::before,.hl2::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--kh2)/-2 - var(--g)) 0 0;border-radius:999px;background:var(--fnk);-webkit-mask:radial-gradient(circle at 100% 50%,#0000 calc(var(--kh2)/2 + var(--g) - .5px),#000 calc(var(--kh2)/2 + var(--g) + .5px));mask:radial-gradient(circle at 100% 50%,#0000 calc(var(--kh2)/2 + var(--g) - .5px),#000 calc(var(--kh2)/2 + var(--g) + .5px));pointer-events:none}.hl2::before{inset:0 0 0 calc(var(--kh2)/-2 - var(--g));-webkit-mask-image:radial-gradient(circle at 0% 50%,#0000 calc(var(--kh2)/2 + var(--g) - .5px),#000 calc(var(--kh2)/2 + var(--g) + .5px));mask-image:radial-gradient(circle at 0% 50%,#0000 calc(var(--kh2)/2 + var(--g) - .5px),#000 calc(var(--kh2)/2 + var(--g) + .5px))}.hl2.on::before{background:var(--fk)}
-body.app .withfn .k:not(.fnk){height:calc(var(--kh) - (var(--kh2)*2 + 20px)/5 + 6px)}.fkey{background:none}.fkey .fl{width:min(var(--kh),100%)}.k[style*="--mk"]{background:var(--mk);color:#000c}.ic{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.7}
+.fkey{background:none}.fkey .fl{width:min(var(--kh),100%)}.k[style*="--mk"]{background:var(--mk);color:#000c}.ic{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.7}
 .nt[data-refresh]{min-width:120px;min-height:22px}.note1{min-height:26px;text-align:center;padding-top:8px;font-size:13px;line-height:1.3;color:var(--mut)}.nt{background:none;color:inherit;font-size:inherit;padding:0}
 dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 20px - var(--sl) - var(--sr)));max-height:min(80dvh,720px);padding:14px 16px 16px;overflow:auto}dialog::backdrop{background:#0009}.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;position:sticky;top:-14px;background:var(--card);padding:6px 0;z-index:1}
 .mg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mg button{background:none;border-radius:16px;min-height:78px;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;min-width:0}.mg .vi{width:25px;height:25px;stroke-width:1.75}.mg [aria-current]{background:var(--sel);color:var(--accent)}
@@ -131,20 +131,42 @@ th .lnk{text-align:left;padding:0}
 /* the app's margins, 8.15% a side: the buttons sit in them near the edge, above the island (placeSide); a notch (an inset under 55px) is too long for that, so there they stand just inside it */
 .wrap{--sa:max(var(--sl),var(--sr));--m0:max(8.15vw,64px);--no:min(calc(var(--sa)*99),calc((55px - var(--sa))*99),54px);--m:max(var(--m0),calc(var(--no) + 20px));--cl:max(calc(var(--m0)/2),var(--no));--cr:max(calc(var(--m0)/2 + 6px),var(--no))}
 body.app .wrap{max-width:none;height:100dvh;min-height:0;position:relative;padding:6px var(--m) max(3dvh,env(safe-area-inset-bottom))}
-header{display:contents}.hl,.hr{position:fixed;top:0;width:0;z-index:2}body.app .hl,body.app .hr{position:absolute}.hl{left:var(--cl)}.hr{right:var(--cr)}.hl .chip,.hr .chip{position:absolute;left:0;top:var(--r1,34px);transform:translate(-50%,-50%)}#share,#hx .chip{top:var(--r2,88px)}#hx .chip{left:calc(100vw - var(--cl) - var(--cr))}body:not(.app) .wrap{--r1:23px!important;--r2:65px!important;padding-left:var(--m);padding-right:var(--m)}
+header{display:contents}.hl,.hr{position:fixed;top:0;width:0;z-index:2}body.app .hl,body.app .hr{position:absolute}.hl{left:var(--cl)}.hr{right:var(--cr)}.hl .chip,.hr .chip{position:absolute;left:0;top:var(--r1,34px);transform:translate(-50%,-50%)}#share,#hx .chip{top:var(--r2,88px)}#hx .chip{left:calc(100vw - var(--cl) - var(--cr))}body:not(.app) .wrap{padding-left:var(--m);padding-right:var(--m)}
 dialog:has(.mg){max-height:calc(100dvh - 16px)}.mg button{min-height:70px}
-body.app .chip.txt{width:38px;min-width:0;padding:0;font-size:13px}.nt:not([data-refresh]){white-space:nowrap}
+.nt:not([data-refresh]){white-space:nowrap}
 body.app h1{position:absolute;left:calc(var(--m) - 18px);top:min(calc(var(--r2,88px) + 20px),calc(var(--sa)*99));bottom:0;width:18px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;white-space:nowrap}body.app h1 button{font-size:12px;padding:4px 0}
 #calc{--g:1.85dvh;--kh:clamp(32px,10.9dvh,54px);min-height:0}body.app .disp{padding:0 2px 6px}body.app .dg.rpn{--z:calc(clamp(17px,7dvh,30px)*var(--k,1))}body.app .dg.rpn .lb{font-size:12px}body.app .dg.rpn{column-gap:10px}.sk{width:64px;height:min(42px,calc(100% - 4px))}.sk.op .s8{font-size:15px}body.app .dg{max-height:none;column-gap:28px;grid-template-rows:repeat(var(--rows),minmax(0,1fr));--z:calc(clamp(20px,calc(46dvh/var(--rows)*.5),40px)*var(--k,1))}
 .pad4,.pad4.withfn{grid-template-columns:repeat(10,1fr)}.pad4 .k,.withfn .c2{grid-column:span 2}.withfn .c1{grid-column:span 1}
 .k:nth-last-child(20){grid-area:1/1/auto/span 2}.k:nth-last-child(19){grid-area:2/1/auto/span 2}.k:nth-last-child(18){grid-area:3/1/auto/span 2}.k:nth-last-child(17){grid-area:4/1/auto/span 2}
 .withfn .k:nth-last-child(20){grid-row:3}.withfn .k:nth-last-child(19){grid-row:4}.withfn .k:nth-last-child(18){grid-row:5}.withfn .k:nth-last-child(17){grid-row:6}
-.withfn{--kh2:clamp(24px,7.5dvh,38px)}body.app .withfn .k:not(.fnk){height:var(--kh)}.fkey{background:var(--fk)}.fkey .fa{position:absolute;inset:0}.fkey .fc{font-size:.8em;margin-right:calc(var(--kh)*.7)}.fkey .fl{position:absolute;right:0;top:0;width:var(--kh);height:var(--kh)}
+.withfn{--kh2:clamp(24px,7.5dvh,38px)}body.app .withfn .k:not(.fnk){height:var(--kh)}.fkey{background:var(--fk)}.fkey .fa{position:absolute;inset:0}.fkey .kc{font-size:.8em;margin-right:calc(var(--kh)*.7)}.fkey .fl{position:absolute;right:0;top:0;width:var(--kh);height:var(--kh)}
 .mn::before,.mn::after{top:calc(50% - .14em);bottom:auto;width:.24em;height:.24em;border-width:.07em 0 0 .07em;left:.62em;transform:rotate(-45deg)}.mn::after{left:auto;right:.62em;transform:rotate(135deg)}
 .dg.sci{gap:0}.ex{font-size:clamp(20px,7.5dvh,32px);padding:0;line-height:1.25}.ex.up{font-size:16px}.res{font-size:clamp(16px,5.5dvh,24px);min-height:0;line-height:1.3}.res.up{font-size:clamp(26px,10dvh,42px);line-height:1.15}
 .note1{position:absolute;right:calc(var(--m) - 18px);bottom:0;top:calc(var(--r1,34px) + 26px);width:18px;padding:0 0 max(3dvh,env(safe-area-inset-bottom));font-size:11px;display:flex;justify-content:center;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.2}
 .note1:has([data-refresh]){right:calc(var(--cr) - 26px);top:auto;width:52px;writing-mode:horizontal-tb;transform:none}.nt[data-refresh]{min-width:0;width:44px;min-height:var(--kh)}
 }
+/* upright, the app's own measures: margins 3.6% of the width, gaps 1.85%, keys .94 as tall as wide, 6.5% of the height under them. Every view has the same keys: as tall as Scientific, with its two more rows, has room for */
+@media not all and (orientation:landscape) and (max-height:500px){
+body.app .wrap{--W:min(100vw,440px);--H:100dvh;--g:calc(var(--W)*.0185);--bp:max(calc(var(--H)*.065),calc(var(--sb) + 4px));--kh2:min(calc((var(--W)*.928 - 4*var(--g))*.132),calc(var(--H)*.06));max-width:440px;padding-left:calc(var(--W)*.036);padding-right:calc(var(--W)*.036);padding-bottom:0}
+body.app #calc{--g:inherit;--kh:max(38px,min(calc((var(--W)*.928 - 3*var(--g))*.235),calc((var(--H) - env(safe-area-inset-top,0px) - 60px - var(--bp) - 122px - 6*var(--g) - 2*var(--kh2))/5)))}
+.withfn{--kh2:inherit}
+.note1{height:var(--bp);min-height:0;padding:0;display:flex;align-items:center;justify-content:center}
+.fkey .fa{width:100%;height:100%}.fkey .fl{width:100%;height:100%;aspect-ratio:auto;border-radius:999px}
+#hw{display:none}h1 .sw2{min-height:38px;height:38px;max-width:none;flex:none;padding:0 12px 0 6px;border-radius:0;background:none;overflow:visible}
+/* a short label has its arrows beside it */
+.mn.sd::before,.mn.sd::after{top:calc(50% - .065em);bottom:auto;left:.15em;transform:rotate(-45deg)}.mn.sd::after{left:auto;right:.15em;transform:rotate(135deg)}
+.mbtn{display:inline-block;background:var(--mk);color:var(--mi,#000c)!important;border-radius:99px;padding:2px 9px;margin-right:1px}.cm{display:none}
+}
+@media(min-width:700px) and (min-height:760px){body.app .wrap{--H:min(100dvh,880px)}}
+.sw2{background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:600;line-height:1.25;color:var(--dim)}h1 .sw2{font-size:13px;color:var(--dim)}.sw2 .on{color:var(--accent)}
+.chip.mch{background:var(--mk);color:var(--mi,#000c);font-size:15px;font-weight:600}
+@media(orientation:landscape) and (max-height:500px){h1 .sw2{display:none}#hw>*{position:absolute;left:0;top:var(--r2,88px);transform:translate(-50%,-50%)}#hw .sw2{width:38px;height:38px}}
+h1 [data-menu]:has(small){display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-size:15px;line-height:1.15}h1 small{font-size:10.5px;font-weight:500;color:var(--mut)}@media(orientation:landscape) and (max-height:500px){h1 [data-menu]:has(small){align-items:center;margin:auto}}
+.k:has(.tg) .fa{width:100%;height:100%;font-size:.72em!important}.tg{display:flex;width:100%;height:100%;padding:3px;align-items:center}.tg span{flex:1;text-align:center;opacity:.6}.tg .on{flex:none;opacity:1;width:calc(var(--kh) - 6px);height:calc(var(--kh) - 6px);border-radius:50%;background:var(--key);color:var(--accent);font-weight:600;display:grid;place-items:center}
+dialog:focus,dialog:focus-visible{outline:0}.dl>h3:first-child{margin-top:2px}
+/* Premium Bonds: a month and a year under each other in both tables; twelve random months */
+.my{table-layout:fixed}.my th:first-child{width:46%}.my .mut{font-size:.8125rem}.rd{display:flex;align-items:center;gap:14px}.rd .key{flex:none;padding:0 22px}.rd b{font-weight:300;font-size:1.7rem;line-height:1.1}.rd div{min-width:0}
+.rb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:190px;margin-top:14px;text-align:center;font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}.rb>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;white-space:nowrap}.rb i{display:block;background:var(--s1);border-radius:4px 4px 0 0;margin:3px 0 0;min-height:1px}.rb .z i{background:var(--line)}.rb b{font-weight:600;color:var(--ink)}.rb span{padding-top:5px;border-top:1px solid var(--line)}
 /* retirement planner: sections, year slider, charts */
 .pl-p{display:none}.pl[data-tab=in] [data-p=plan],.pl[data-tab=plan] [data-p=plan],.pl[data-tab=cash] [data-p=cash],.pl[data-tab=luck] [data-p=luck],.pl[data-tab=tax] [data-p=tax],.pl[data-tab=iht] [data-p=iht],.pl[data-tab=cmp] [data-p=cmp]{display:block}
 .pl-nav{display:flex;gap:4px;background:var(--card);border-radius:22px;padding:6px;margin-bottom:12px}.pl-nav button{flex:1;background:none;border-radius:16px;min-height:52px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8125rem;font-weight:500;color:var(--mut);min-width:0}.pl-nav [aria-current]{background:var(--on);color:var(--accent);font-weight:600}
@@ -156,7 +178,7 @@ body.app h1{position:absolute;left:calc(var(--m) - 18px);top:min(calc(var(--r2,8
 .pl-y{appearance:none;-webkit-appearance:none;width:100%;height:36px;margin:6px 0 0;background:none;cursor:pointer;touch-action:pan-y}.pl-y::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--on)}.pl-y::-moz-range-track{height:4px;border-radius:2px;background:var(--on)}.pl-y::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}.pl-y::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yellow);border:3px solid var(--blue)}
 .pl-w{margin:0 0 8px;font-variant-numeric:tabular-nums}.plc{position:relative;touch-action:pan-y}.plc svg{display:block;width:100%}svg .pl-t{fill:var(--ink);font-size:12px}svg .pl-v{fill:var(--ink);font-size:12.5px;font-weight:600}
 .pl-ms button{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 2px;background:none;text-align:left;font-size:.9375rem;line-height:1.3;border-bottom:1px solid var(--line)}.pl-ms button:last-child{border:0}.pl-ms small{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pl-ring{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center}.pl-ring p{margin:0 0 8px}svg .pl-pct{fill:var(--ink);font-size:25px;font-weight:600}@media(max-width:380px){.pl-ring{grid-template-columns:104px 1fr;gap:12px}}
+.pl-ring{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center}.pl-ring p{margin:0 0 8px}.pl-ring>*{min-width:0}.pl-ring>svg{display:block;width:128px;height:128px}svg .pl-pct{fill:var(--ink);font-size:25px;font-weight:600}@media(max-width:380px){.pl-ring{grid-template-columns:104px 1fr;gap:12px}.pl-ring>svg{width:104px;height:104px}}
 .pl-ev{display:grid;grid-template-columns:1fr 1.1fr 38px;gap:4px 14px;align-items:end;background:none;margin-bottom:14px}.pl-ev .chip{color:var(--mut);margin-bottom:4px}.pl-ev .cell select,.pl-ev input[data-p=name]{font-size:.9375rem;font-weight:400}.pl-ev3{grid-column:1/-1;display:grid;grid-template-columns:.7fr 1fr 1.2fr;gap:14px}.pl-ev input{font-size:1.3rem}.pl-ev input::placeholder{color:var(--mut);font-size:.875rem}
 .pl-add{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}details .pl-add .soft{margin:0;padding:0 13px;font-size:.875rem}.lever:disabled{cursor:default}
 .im h3{margin:16px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9375rem}.im h3 select{grid-column:auto;width:auto;height:40px}.im small{color:var(--mut)}.im.two-o>div{grid-template-columns:minmax(0,1fr) auto}.im.two-o select[data-i]{grid-column:1}.im.two-o .im-o{grid-column:2;width:auto}.im.two-o b{text-align:right}.im select:disabled{opacity:.45}.im>div>span{min-width:0}
@@ -175,7 +197,7 @@ body.app h1{position:absolute;left:calc(var(--m) - 18px);top:min(calc(var(--r2,8
 </head>
 <body>
 <div class="wrap">
-<header><div class="hl"><button type="button" class="chip" id="lang"></button><button type="button" class="chip" id="share"><svg viewBox="0 0 24 24" class="vi"><path d="M12 15.4V2.2M7.4 6.6L12 2l4.6 4.6M8 9.4H4.4V22h15.2V9.4H16"/></svg></button><span id="hx"></span></div><h1 id="h1"></h1><div class="hr"><button type="button" class="chip" id="menu" aria-haspopup="dialog"></button></div></header>
+<header><div class="hl"><button type="button" class="chip" id="lang"></button><button type="button" class="chip" id="share"><svg viewBox="0 0 24 24" class="vi"><path d="M12 15.4V2.2M7.4 6.6L12 2l4.6 4.6M8 9.4H4.4V22h15.2V9.4H16"/></svg></button><span id="hx"></span></div><h1 id="h1"></h1><div class="hr"><span id="hw"></span><button type="button" class="chip" id="menu" aria-haspopup="dialog"></button></div></header>
 <div id="link" hidden></div>
 <main id="calc" hidden></main>
 <a class="bar" id="bar" href="#out" aria-live="polite"></a>
@@ -1274,11 +1296,11 @@ function out(html){                                                             
 /* the title opens the same menu as the button on the right */
 const titleKey=x=>`<button type="button" data-menu="1" aria-haspopup="dialog">${x}</button>`;
 /* a title too long for its bubble: smaller, then the view's short name */
-function fitTitle(){const b=$("#h1 button");if(!b)return;b.textContent=b.dataset.t||(b.dataset.t=b.textContent);b.style.fontSize="";if(land())return;const cut=()=>b.scrollWidth>b.clientWidth+1,z=parseFloat(getComputedStyle(b).fontSize);for(let k=.94;cut()&&k>.75;k-=.06)b.style.fontSize=z*k+"px";if(cut()&&P[view].long){b.style.fontSize="";b.textContent=t(...P[view].t)}}
+function fitTitle(){const b=$("#h1 [data-menu]");if(!b||b.querySelector("small"))return;b.textContent=b.dataset.t||(b.dataset.t=b.textContent);b.style.fontSize="";if(land())return;const cut=()=>b.scrollWidth>b.clientWidth+1,z=parseFloat(getComputedStyle(b).fontSize);for(let k=.94;cut()&&k>.75;k-=.06)b.style.fontSize=z*k+"px";if(cut()&&P[view].long){b.style.fontSize="";b.textContent=t(...P[view].t)}}
 function render(){
   const p=P[view];document.documentElement.lang=lang;document.title=t(...(p.long||p.t))+" · "+t("Calculator","Калькулятор");$$('meta[name="description"],meta[property="og:description"]').forEach(m=>m.content=t(...(p.long||p.t)));document.body.classList.toggle("app",!!p.app);
   $("#lang").innerHTML=flagOf(lang==="uk"?"gb-eng":"ua");$("#lang").setAttribute("aria-label",lang==="uk"?"English":"Українською");$("#menu").innerHTML=icon(view);$("#menu").setAttribute("aria-label",t("Calculators","Калькулятори"));$("#share").setAttribute("aria-label",t("Share a link","Поділитися посиланням"));
-  $("#h1").innerHTML=titleKey(t(...(p.long||p.t)));$("#hx").innerHTML="";fitTitle();
+  $("#h1").innerHTML=titleKey(t(...(p.long||p.t))+(p.sub?`<small>${t(...p.sub)}</small>`:""));$("#hx").innerHTML=$("#hw").innerHTML="";fitTitle();if(!p.app)placeSide();
   $("#link").hidden=!fromLink;$("#link").innerHTML=`<span>${t("Opened from a link.","Відкрито за посиланням.")} <span class="ln">${t("Your own saved numbers are untouched.","Твої збережені числа не змінено.")}</span>${""}</span><button type="button" class="soft" id="own">${t("Use my numbers","Мої числа")}</button>`;
   $("#calc").hidden=!p.app;$("#bar").hidden=$("#main").hidden=!!p.app;
   if(p.app){$("#form").innerHTML=$("#out").innerHTML="";drawA();if(view==="metals"||view==="convert"&&v().cat==="currency")rates()}else form();
@@ -1338,7 +1360,7 @@ function drawCharts(){$$(".chart").forEach(el=>{
 /* ---------- Events ---------- */
 function events(){
   $("#lang").onclick=()=>{lang=lang==="uk"?"en":"uk";render();save()};$("#menu").onclick=openMenu;$("#share").onclick=share;
-  $("header").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add)pickUnit(-2);if(b.dataset.menu)openMenu();if(b.id==="rad"){v().rad=!v().rad;drawA()}});calcEvents();
+  $("header").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.add)pickUnit(-2);if(b.dataset.menu)openMenu();if(b.dataset.sw)flipSw(b.dataset.sw)});calcEvents();
   slEvents();$("#form").onsubmit=e=>e.preventDefault();
   $("#form").addEventListener("beforeinput",e=>{if(e.target.classList.contains("num")&&e.data===","){e.preventDefault();e.target.setRangeText(".",e.target.selectionStart,e.target.selectionEnd,"end");e.target.dispatchEvent(new Event("input",{bubbles:true}))}});
   $("#form").addEventListener("focusout",e=>{if(e.target.classList.contains("num"))tidyNum(e.target)});
@@ -1540,7 +1562,7 @@ function luckJobs(W,D,K,at,PT,done){
     const el=$("#pl-ft");if(el)el.innerHTML=more(t("Show as a table","Показати таблицею"),grid([t("Age","Вік"),t("1 in 10 below","1 з 10 нижче"),t("Middle","Середина"),t("1 in 10 above","1 з 10 вище")],D.rows.map((x,k)=>[D.xs[k],gbp(res.q[0][k]),gbp(res.q[2][k]),gbp(res.q[4][k])])),"t-fan")});
 }
 function drawRing(D){const el=$("#pl-ring");if(!el)return;const p=D.luck.p,g=p>=.9?["s3",t("strong","надійно")]:p>=.75?["s3",t("good","добре")]:p>=.5?["s4",t("fair, with little margin","посередньо, запас малий")]:["neg",t("weak","ненадійно")],R=54,C=2*Math.PI*R;
-  el.innerHTML=`<div class="pl-ring"><svg viewBox="0 0 128 128" role="img" aria-label="${Math.round(p*100)}%"><circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--cell)" stroke-width="10"/>${p>0?`<circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--${g[0]})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(.1,p*C-(p<1?5:0))} ${C}" transform="rotate(-90 64 64)"/>`:""}<text x="64" y="72" text-anchor="middle" class="pl-pct">${Math.round(p*100)}%</text></svg><div><p><b>${t("This looks","Оцінка:")} ${g[1]}.</b> ${t(`Spending ${gbp(D.at*D.c0)} a year lasted to the end in ${D.luck.ok} of 400 simulated markets.`,`Витрат ${gbp(D.at*D.c0)} на рік вистачило до кінця у ${D.luck.ok} з 400 змодельованих варіантів ринку.`)}</p><div id="pl-90"></div></div></div>`}
+  el.innerHTML=`<div class="pl-ring"><svg viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="${Math.round(p*100)}%"><circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--cell)" stroke-width="10"/>${p>0?`<circle cx="64" cy="64" r="${R}" fill="none" stroke="var(--${g[0]})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(.1,p*C-(p<1?5:0))} ${C}" transform="rotate(-90 64 64)"/>`:""}<text x="64" y="72" text-anchor="middle" class="pl-pct">${Math.round(p*100)}%</text></svg><div><p><b>${t("This looks","Оцінка:")} ${g[1]}.</b> ${t(`Spending ${gbp(D.at*D.c0)} a year lasted to the end in ${D.luck.ok} of 400 simulated markets.`,`Витрат ${gbp(D.at*D.c0)} на рік вистачило до кінця у ${D.luck.ok} з 400 змодельованих варіантів ринку.`)}</p><div id="pl-90"></div></div></div>`}
 /* called when the 90 of 100 level is known */
 const safeButton=(D,s90)=>{const el=$("#pl-90"),x=Math.floor(s90/100)*100;if(el)el.innerHTML=D.luck.p<.9&&x>=1000?`<button type="button" class="soft" data-do="set:${encodeURIComponent(JSON.stringify({target:x}))}">${t(`Plan on ${gbp(x*D.c0)}, which lasts in 90 of 100`,`Планувати ${gbp(x*D.c0)}: вистачає у 90 зі 100`)}</button>`:D.s.target?`<button type="button" class="soft" data-do="set:${encodeURIComponent(JSON.stringify({target:null}))}">${t("Show the most possible instead","Показати найбільше можливе")}</button>`:""};
 /* ---- Tax ---- */
@@ -1640,7 +1662,7 @@ const TFN={each:["A quarter of each withdrawal","Чверть кожного з�
 const fixedPol={"pension-first":{mode:"pension"},"isa-first":{mode:"isa"}};
 const solvePlan=(s,patch)=>{const plan=pensionPlan(s,patch),fx=fixedPol[s.isaStrategy];if(!fx)return optimise(plan);return bestTf(prepare(plan),fx,plan.tf)};
 const PS_ONLY=/^(p2_)?(age|retireAge|spaAge|life|pot|contribution|employer|spWeekly|statePension|salary|contribMode|empMode|contribPct|empPct|dbPension|dbAnnual|dbAge|dbInflation)$|^(growth|retireGrowth|inflation|isa|isaBalance|isaContrib|isaGrowth|isaStrategy|income|couple)$/;
-P.pension={t:["Pension","Пенсія"],long:["Retirement","План пенсії"],slow:true,
+P.pension={t:["Pension","Пенсія"],slow:true,
 f:F([{k:"tab",en:"",uk:"",d:"in",type:"text",nolink:true},...person(0),SW("couple","Plan with a partner","Планувати з партнером чи партнеркою",false,{re:1}),...person(1),
   SEG("income","How much to leave at the end","Скільки залишити наприкінці","maximise",()=>[["maximise",t("Nothing","Нічого")],["balanced",t("Half","Половину")],["preserve",t("All of it","Усе")]]),
   SEL("isaStrategy","How to draw the money","Як знімати гроші","tax-efficient",()=>[["tax-efficient",t("Whatever gives the most after tax","Як вигідніше після податків")],["pension-first",t("Pension first, then ISA","Спершу пенсія, потім ISA")],["isa-first",t("ISA first, then pension","Спершу ISA, потім пенсія")]]),
@@ -1851,7 +1873,7 @@ out(s){
 const REG=[["GB","England, Wales, NI","Англія, Уельс, Півн. Ірландія","GBP"],["SCO","Scotland","Шотландія","GBP"],["UA","Ukraine","Україна","UAH"],["IE","Ireland","Ірландія","EUR"],["PL","Poland","Польща","PLN"],["RO","Romania","Румунія","RON"],["DE","Germany","Німеччина","EUR"],["AT","Austria","Австрія","EUR"],["FR","France","Франція","EUR"],["IT","Italy","Італія","EUR"],["ES","Spain, Madrid","Іспанія, Мадрид","EUR"],["PT","Portugal","Португалія","EUR"],["CH","Switzerland, Zug","Швейцарія, Цуг","CHF"],["CA","Canada, Ontario","Канада, Онтаріо","CAD"],["US","US, New York City","США, Нью-Йорк","USD"]];
 const payTax=(r,p,d,self,o,sm)=>{if(r!=="SCO")return IncomeTax.taxes(r,p,d,self,o,sm);const x=IncomeTax.taxes("GB",p,d,self);const pa=Math.max(0,12570-Math.max(0,p+d-100000)/2);return [bandTax(Math.max(0,p-pa),UKT.sco,1),x[1],x[2]]};
 /* ---------- Savings: where to keep spare money ---------- */
-P.savings={t:["Savings","Заощадження"],long:["Where to keep spare money","Де тримати вільні гроші"],
+P.savings={t:["Savings","Заощадження"],
 f:F([N("amount","Amount (£)","Сума (£)",20000,1,M,1000),N("years","For how long (years)","На скільки (років)",5,1,40,1,{whole:1}),SEL("band","Your tax rate","Твоя податкова ставка","20",()=>[["0",t("No tax","Без податку")],["20","20%"],["40","40%"],["45","45%"]]),SEL("later","Tax rate in retirement","Ставка на пенсії","20",()=>[["0",t("No tax","Без податку")],["20","20%"],["40","40%"]]),SW("psaUsed","Savings allowance already used","Пільгу на відсотки вже використано",false),N("inflation","Inflation (% a year)","Інфляція (% на рік)",2.5,0,15,.1),
   N("sav","Savings account (%)","Ощадний рахунок (%)",4.5,0,20,.05),N("isaR","Cash ISA (%)","Cash ISA (%)",4.3,0,20,.05),N("pb","Premium Bonds (%)","Преміальні облігації (%)",4.35,0,20,.05),N("gilt","Gilt: yield to maturity (%)","Держоблігація: дохідність (%)",4.2,0,20,.05),N("coupon","Gilt: coupon (%)","Держоблігація: купон (%)",.5,0,20,.05),N("gold","Gold growth (%)","Зростання золота (%)",4,-20,30,.1),N("prem","Gold buying premium (%)","Золото: націнка при купівлі (%)",5,0,50,.1),N("disc","Gold selling below melt (%)","Золото: нижче ціни металу при продажу (%)",1,0,50,.1)]),
 form(s){return card("",fs("amount","years","band","later","psaUsed","inflation!"))+card(t("Rates to compare","Ставки для порівняння"),`<p class="note">${t("Examples, so type the rates you are offered. Premium Bonds paid 4.35% on average in December 2026.","Це приклади, тож введи свої. Преміальні облігації в грудні 2026 давали в середньому 4.35%.")}</p>`+fs("sav","isaR","pb","gilt","coupon","gold","prem!","disc!"))},
@@ -1948,7 +1970,7 @@ const AV={
   discount:{t:["Discount","Знижка"],f:pct4("Discount","Знижка","Before","До","After","Після")},
   tax:{t:["Tax","Податок"],f:pct4("Tax","Податок","Gross","Брутто","Net","Нетто")},
   tvm:{t:["TVM","TVM"],long:["Time Value of Money","Гроші в часі (TVM)"],f:[["n","N","N"],["i","I%YR","% річних",{pct:1}],["pv","PV","PV"],["pmt","PMT","PMT"],["fv","FV","FV"],["py","P/YR","Платежів/рік",{d:12}]]},
-  metals:{t:["Metals","Метали"],f:[["weight","Weight","Вага",{raw:1}],["fine","Fineness","Проба",{raw:1}],["prem","Premium","Премія",{pct:1}],["value","Value","Вартість"],["premAmt","Premium","Премія"],["price","Price","Ціна"]]},
+  metals:{t:["Metals","Метали"],long:["Metal premium","Премія за метал"],f:[["weight","Weight","Вага",{raw:1}],["fine","Fineness","Проба",{raw:1}],["prem","Premium","Премія",{pct:1}],["value","Value","Вартість"],["premAmt","Premium","Премія"],["price","Price","Ціна"]]},
   income:{t:["Income","Дохід"],f:[["pay","Salary","Зарплата"],["itax","Income tax","Податок на дохід"],["div","Dividends","Дивіденди"],["dtax","Dividend tax","Податок на дивіденди"],["ni","National Insurance","Нац. страхування"],["net","Take-home","На руки"]]},
   mortgage:{t:["Mortgage","Іпотека"],f:[["price","Price","Ціна"],["deposit","Deposit","Внесок"],["rate","Rate","Ставка",{pct:1,d:4.5}],["term","Years","Років",{d:25}],["loan","Loan","Кредит"],["pay","Monthly","На місяць"]]},
   dates:{t:["Dates","Дати"],f:[["from","From","Від"],["to","To","До"],["days","Days","Днів"],["weeks","Weeks","Тижнів"],["months","Months","Місяців"],["work","Working days","Робочих днів"]]}
@@ -2161,7 +2183,7 @@ function padKeys(id,s){
   else if(id==="change"){if(f==="pct")a=s.log?"Δ%":"ln";sign=s.log?"00":"±"}
   else if(id==="margin"||id==="markup")sign="±";
   else if(AV[id].rates&&f==="pct")a="RATE";else if(id==="tip")a="HEAD";
-  else if(id==="metals"){a="WU";b="METAL";sign=f==="prem"||f==="premAmt"?"±":"CUR";if(f==="fine")dot="KARAT"}
+  else if(id==="metals"){a="WU";sign=f==="prem"||f==="premAmt"?"±":"CUR";if(f==="fine")dot="KARAT"}
   else if(id==="income"){a="PER";b="STATUS";sign="REGION";if(homeRate(s)!=null)dot="MONEY"}
   else if(id==="mortgage"){a=f==="deposit"?"DEP":f==="loan"?"MULT":"%";b="RENT"}
   else if(id==="dates"){if(isDate(id,f)){a="TODAY";b="CAL"}else sign="±"}
@@ -2172,12 +2194,13 @@ const land=()=>matchMedia("(orientation:landscape) and (max-height:500px)").matc
 /* Key symbols drawn as the iPhone's: medium strokes, round ends */
 const sym=(d,z=1)=>`<svg viewBox="0 0 24 24" class="sy"${z===1?"":` style="--z:${z}"`}><path d="${d}"/></svg>`,SY={"+":sym("M12 3.6v16.8M3.6 12h16.8"),"−":sym("M3.6 12h16.8"),"×":sym("M5.7 5.7l12.6 12.6M18.3 5.7L5.7 18.3"),"÷":sym("M3.6 12h16.8M12 5.2v.01M12 18.8v.01").replace('d="M3.6 12h16.8M12 5.2v.01M12 18.8v.01"','d="M3.6 12h16.8"/><path class="dt" d="M12 5.4v.01M12 18.6v.01"'),
   "±":sym("M7.2 2.8v8.8M2.8 7.2h8.8M12.6 17.6h8.6M18.6 3.6L5.4 20.4"),"%":sym("M18.4 4L5.6 20M6.6 3.6a3.3 3.3 0 1 0 .01 0zM17.4 13.8a3.3 3.3 0 1 0 .01 0z",.95),BK:`<svg viewBox="0 0 30 24" class="sy bk"><path d="M10.4 3h14.8a3.2 3.2 0 0 1 3.2 3.2v11.6a3.2 3.2 0 0 1-3.2 3.2H10.4a3 3 0 0 1-2.2-1L1.9 13.300a1.900 1.900 0 0 1 0-2.600L8.200 4a3 3 0 0 1 2.200-1zM14 8.500l7 7m0-7l-7 7"/></svg>`};
-const small=x=>x.replace(/^(\d+)(.*)$/,"$1<small>$2</small>"),flagFace=(f,code)=>land()?`<span class="fc">${code}</span>${flagOf(f,"flagend")}`:flagOf(f,"flagkey");
+const small=x=>x.replace(/^(\d+)(.*)$/,"$1<small>$2</small>"),flagFace=(f,code)=>land()?`<span class="kc">${code}</span>${flagOf(f,"flagend")}`:flagOf(f,"flagkey");
 function padFace(id,k,s){
   if(SY[k])return SY[k];switch(k){
     case "CLR":return typing(s)?"C":"AC";
     case "RATE":{const l=AV[id].rates,p=vals(id,s).pct??-1;return small(fmtS(l.find(x=>Math.abs(x-p)<1e-9)??l[0])+"%")}case "HEAD":return t("HEAD","ОСІБ");case "WU":return {g:`<span class="s8">gram</span>`,ozt:`<span class="s8">t oz</span>`,sov:`<i class="ring">£</i>`}[s.wu];
     case "METAL":return MET[s.metal][2];case "CUR":return flagFace(curFlag[s.cur],s.cur);case "KARAT":return karatOf(vals(id,s).fine)+"K";
+    case "ln":case "Δ%":if(id==="change"&&land())return `<span class="tg"><span${s.log?' class="on"':""}>ln</span><span${s.log?"":' class="on"'}>%Δ</span></span>`;return k;
     case "PER":return land()?`<span class="s8">${[t("Year","Рік"),t("Month","Місяць"),t("Week","Тиждень")][s.per]}</span>`:[t("Y","Р"),t("M","М"),t("W","Т")][s.per];case "STATUS":return `<span class="s8">${{emp:t("EMP","НАЙМ"),self:s.region==="UA"?t("FOP","ФОП"):t("SELF","САМ"),co:s.region==="UA"?t("CORP","ТОВ"):t("CORP","ФІРМА")}[s.st]}</span>`;
     case "MONEY":return `<span class="s8">${inHome(s)?HOME:localCur(s)}</span>`;case "REGION":return flagFace(REGFLAG[s.region],s.region==="GB"?"ENG":s.region);
     case "DEP":return `<span${depUsed(s)!=null?' class="used"':""}>${small(fmtS(depUsed(s)??depNext(s))+"%")}</span>`;case "MULT":return small(fmtS(s.mult||1)+"×");case "TODAY":return t("TODAY","СЬОГ");case "CAL":return `<svg viewBox="0 0 24 24" class="ic">${ICON.dates}</svg>`;case "RENT":return t("RENT","ОРЕН");
@@ -2217,8 +2240,8 @@ function choices(id,s,k){
 function holdKey(k){const s=v();if(view==="rpn")return RPN.hold(s,k);const c=AV[view]&&choices(view,s,k);if(!c)return false;pickList(c[0],c[1],x=>{if(x!=null&&x!==c[2])c[3](x);drawA()},c[2]);return true}
 const next=(l,x)=>l[(l.indexOf(x)+1)%l.length];
 const setDay=(id,s,n)=>{s.v[s.act]=n;s.h=s.h.filter(q=>q!==s.act).concat(s.act);follow(id,s);setE(id,s)};
-function pickDay(id,s){const [y,m,d]=DAY.parts(planDates(s).v[s.act]??DAY.today()),el=$("#dlg");el.innerHTML=`<div class="dh"><b>${t("Pick a date","Вибери дату")}</b><button type="button" class="chip" data-close="1" aria-label="${t("Close","Закрити")}">×</button></div><input type="date" class="sr" value="${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}" aria-label="${t("Date","Дата")}"><button type="button" class="key" data-ok="1">${t("Use this date","Вибрати")}</button>`;
-  el.onclick=e=>{if(e.target===el||e.target.closest("[data-close]"))return el.close();if(e.target.closest("[data-ok]")){const q=/^(\d{4})-(\d\d)-(\d\d)$/.exec(el.querySelector("input").value);el.close();if(q){setDay(id,s,DAY.of(+q[1],+q[2],+q[3]));drawA()}}};el.showModal()}
+function pickDay(id,s){const [y,m,d]=DAY.parts(planDates(s).v[s.act]??DAY.today()),el=$("#dlg");el.innerHTML=`<input type="date" class="sr" value="${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}" aria-label="${t("Date","Дата")}"><button type="button" class="key" data-ok="1">${t("Use this date","Вибрати")}</button>`;
+  el.onclick=e=>{if(e.target===el||e.target.closest("[data-close]"))return el.close();if(e.target.closest("[data-ok]")){const q=/^(\d{4})-(\d\d)-(\d\d)$/.exec(el.querySelector("input").value);el.close();if(q){setDay(id,s,DAY.of(+q[1],+q[2],+q[3]));drawA()}}};openDlg(t("Pick a date","Вибери дату"))}
 function pressA(id,s,k){
   if(isDate(id,s.act)){
     if(/^\d+$/.test(k)){s.e=((s.fresh?"":s.e)+k).slice(0,8);s.fresh=false;return commit(id,s)}
@@ -2360,7 +2383,7 @@ function fieldsHTML(id,s){
     const act=k===s.act,x=shownVal(id,s,k,V),typingNow=act&&!s.fresh,none=typingNow?false:bad?bad.has(k):isDelta(id)||id==="tvm"?undef(id,s,k):x!=null&&!isFinite(x);
     let name=t(en,uk),suf=o.pct&&!(s.log&&k==="pct")?"%":"",neg=false,val;
     if(id==="income"){const self=s.st==="self",q=s.region;if(TAXF(s.st).includes(k)){suf=s.asPct?"%":""}if(s.st==="co")name={pay:t("Profit","Прибуток"),itax:t("Corporation tax","Податок на прибуток"),ni:t("Kept in company","Залишено у фірмі")}[k]||name;else{if(k==="pay"&&self)name=IncomeTax.LIMIT[q]&&!(V.pay>IncomeTax.LIMIT[q])?t("Turnover","Дохід"):t("Profit","Прибуток");if(k==="itax"&&q==="UA")name=self&&!(V.pay>IncomeTax.LIMIT.UA)?t("Single tax","Єдиний податок"):t("Income tax","ПДФО");if(k==="ni"&&niName(q,self))name=t(...niName(q,self))}}
-    if(id==="metals"){if(k==="weight"){name="";suf=weightWord(Math.round((x??1)*1e4)/1e4,s.wu)}if(k==="value")name=`<b class="lit">${t(MET[s.metal][0],MET[s.metal][1])}</b>${t(" value",", вартість")}`;if(k==="premAmt")name+=" "+s.cur}
+    if(id==="metals"){if(k==="weight"){name="";suf=weightWord(Math.round((x??1)*1e4)/1e4,s.wu)}if(k==="value")name=`<b class="lit mbtn" style="--mk:${MET[s.metal][3]}${s.metal==="XPD"?";--mi:#fff":""}">${t(MET[s.metal][0],MET[s.metal][1])}</b>${t(" value",'<span class="cm">,</span> вартість')}`;if(k==="premAmt")name+=" "+s.cur}
     if(id==="change"&&s.log&&k==="pct")name=t("Log change","Лог. зміна");
     if(id==="tvm"&&k==="n"&&V.n!=null&&V.py>0){const y=V.n/V.py;name=`<span class="yrs">${t("YRS","РОКІВ")} ${fmtS(Math.round(y*100)/100)}</span> N`}
     if(isDate(id,k)&&!none){if(x!=null&&!typingNow)name+=" · "+t(...[["Mon","пн"],["Tue","вт"],["Wed","ср"],["Thu","чт"],["Fri","пт"],["Sat","сб"],["Sun","нд"]][DAY.wd(x)]);const [a,b]=DAY.typed(typingNow?s.e:DAY.fig(x));val=a+(typingNow?`<i class="caret"></i><span class="pend">${b}</span>`:act?`<i class="caret still"></i>`:"")}
@@ -2368,7 +2391,7 @@ function fieldsHTML(id,s){
     else if(none)val="-";
     else if(act&&(!s.fresh||s.e==="")){val=entryHTML(s);neg=evaluate(s.e)<0}
     else{val=x==null?"0":moneyHTML(k==="weight"?Math.round(x*1e4)/1e4:x,o.raw?null:2);neg=x<0&&!/^0?$/.test(fmtS(x,2));if(act)val+=`<i class="caret still"></i>`}
-    return `<button type="button" class="fc${act?" act":""}${neg?" neg":""}${!act&&!none&&stale(id,s,k)?" stale":""}" data-f="${k}"${act?` aria-current="true"`:""}><span class="lb">${name}</span><span class="vl">${val}${suf&&!none?`<span class="sf${suf==="%"?"":" w"}">${suf}</span>`:""}</span></button>`};
+    return `<button type="button" class="fc${act?" act":""}${neg?" neg":""}${!act&&!none&&stale(id,s,k)?" stale":""}" ${id==="metals"&&k==="value"?'data-k="METAL"':`data-f="${k}"`}${act?` aria-current="true"`:""}><span class="lb">${name}</span><span class="vl">${val}${suf&&!none?`<span class="sf${suf==="%"?"":" w"}">${suf}</span>`:""}</span></button>`};
   return `<div class="dg" style="--rows:${rows};--cols:2">${id==="tip"&&F.length===4?"<span></span><span></span>":""}${F.map(cell).join("")}${F.length%2?"<span></span>":""}</div>`;
 }
 /* at least two units stay, and among money a currency while there's a metal, as in the app */
@@ -2419,10 +2442,11 @@ function drawA(){                                                               
   if(fk)el.querySelector(fk)?.focus({preventScroll:true});fit();headA();save();
 }
 /* Labels beside the values when every one fits, else above them, then smaller */
-function fitKeys(){for(const f of document.querySelectorAll("#calc .k>.fa")){f.style.fontSize="";const w=f.parentNode.clientWidth*(f.parentNode.classList.contains("mn")&&land()?.62:.84),x=f.scrollWidth;if(x>w&&w>0)f.style.fontSize=Math.max(.4,w/x)+"em"}}
+function fitKeys(){for(const f of document.querySelectorAll("#calc .k:not(.fkey)>.fa")){f.style.fontSize="";const w=f.parentNode.clientWidth*(f.parentNode.classList.contains("mn")&&land()?.62:.84),x=f.scrollWidth;if(x>w&&w>0)f.style.fontSize=Math.max(.4,w/x)+"em";if(f.parentNode.classList.contains("mn"))f.parentNode.classList.toggle("sd",f.offsetWidth<=f.parentNode.clientWidth*.66)}}
 /* On its side, as the app: the buttons in the margins level with the top and the middle row of the display, in Scientific with its two lines */
 function placeSide(){
-  const g=$("#calc .dg"),w=$(".wrap");if(!g||!land())return;const b=g.getBoundingClientRect(),y=b.top-w.getBoundingClientRect().top,sc=g.classList.contains("sci"),r2=y+(sc?b.height-22:b.height/2),r1=sc?Math.max(24,r2-46):y+b.height/6;
+  const w=$(".wrap");if(!w||!land())return;const css=n=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n))||0,H=innerHeight;     // from the screen alone, so they stand at the same height in every view
+  const room=H-20-Math.max(.03*H,css("--sb"))-4*Math.min(54,Math.max(32,.109*H))-3*.0185*H,r1=6+room/6,r2=6+room/2;
   let a=r1,z=Math.max(r2,r1+42);const sa=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sl"))||0;
   if(sa>=55){const S=Math.min(screen.width,screen.height);z=Math.min(z,Math.max(63,innerHeight-S/2-66-21));a=Math.max(21,Math.min(a,z-42))}   // an island: both above it (it's in the middle of the screen, Safari's bar over the page)
   w.style.setProperty("--r1",a.toFixed(1)+"px");w.style.setProperty("--r2",z.toFixed(1)+"px");
@@ -2438,14 +2462,20 @@ function fit(){
   g.style.setProperty("--k",1);g.classList.add("stack");o=over();for(let i=0;i<4&&o>1.001;i++){g.style.setProperty("--k",Math.max(.4,parseFloat(g.style.getPropertyValue("--k"))/o*.99));o=over()}
 }
 function headA(){const s=v(),c=view==="convert",sc=view==="scientific",L=c&&cLayout(s);
-  $("#h1").innerHTML=titleKey(c?t(...catName.find(q=>q[0]===s.cat).slice(1)):view==="metals"?t(MET[s.metal][0],MET[s.metal][1]):t(...(P[view].long||P[view].t)));
-  $("#hx").innerHTML=c&&!L.plus&&s.units.length<6?`<button type="button" class="chip acc" data-add="1" aria-label="${t("Add a unit","Додати одиницю")}">+</button>`:sc?`<button type="button" class="chip txt" id="rad">${s.rad?"Rad":"Deg"}</button>`:"";fitTitle()}
+  $("#h1").innerHTML=titleKey(c?t(...catName.find(q=>q[0]===s.cat).slice(1)):t(...(P[view].long||P[view].t)));if(sc)$("#h1").insertAdjacentHTML("afterbegin",swHTML(view,s));$("#hw").innerHTML=swHTML(view,s);
+  $("#hx").innerHTML=c&&!L.plus&&s.units.length<6?`<button type="button" class="chip acc" data-add="1" aria-label="${t("Add a unit","Додати одиницю")}">+</button>`:"";fitTitle()}
+/* Two-way switches, the one in use lit: on its side in the right margin, as in the app (Metals has its metal there); upright only Rad / Deg, by the title */
+const SW2={scientific:s=>[s.rad,"Rad","Deg",t("Radians or degrees","Радіани чи градуси")],tvm:s=>[s.beg,t("BEG","ПОЧ"),t("END","КІН"),t("Payments at the beginning or the end","Платежі на початку чи в кінці")]};
+function swHTML(id,s){
+  if(id==="metals")return `<button type="button" class="chip mch" data-sw="metals" style="--mk:${MET[s.metal][3]}${s.metal==="XPD"?";--mi:#fff":""}" aria-label="${t("Metal","Метал")}: ${t(MET[s.metal][0],MET[s.metal][1])}">${MET[s.metal][2]}</button>`;
+  if(!SW2[id])return "";const [on,a,b,l]=SW2[id](s);return `<button type="button" class="sw2" data-sw="${id}" aria-label="${l}: ${on?a:b}"><span${on?' class="on"':""}>${a}</span><span${on?"":' class="on"'}>${b}</span></button>`}
+function flipSw(id){const s=v();if(id==="scientific")s.rad=!s.rad;else if(id==="tvm")setBeg(s,!s.beg);else if(id==="metals")setMetalK(s,nextMetal(s));drawA()}
 /* ---------- Pickers ---------- */
 function pickList(title,list,done,cur,extra="",find=list.length>18){                                      // list: [id, html, search text] or a heading string
-  const d=$("#dlg");d.innerHTML=`<div class="dh"><b>${title}</b><button type="button" class="chip" data-close="1" aria-label="${t("Close","Закрити")}">×</button></div>${find?`<input type="search" class="sr" placeholder="${t("Search","Пошук")}" aria-label="${t("Search","Пошук")}">`:""}${extra}<div class="dl">${list.map(x=>typeof x==="string"?`<h3>${x}</h3>`:`<button type="button" data-id="${x[0]}"${x[0]===cur?` aria-current="true"`:""} data-s="${esc((x[2]||"").toLowerCase())}">${x[1]}</button>`).join("")}</div>`;
+  const d=$("#dlg");d.innerHTML=`${find?`<input type="search" class="sr" placeholder="${t("Search","Пошук")}" aria-label="${t("Search","Пошук")}">`:""}${extra}<div class="dl">${list.map(x=>typeof x==="string"?`<h3>${x}</h3>`:`<button type="button" data-id="${x[0]}"${x[0]===cur?` aria-current="true"`:""} data-s="${esc((x[2]||"").toLowerCase())}">${x[1]}</button>`).join("")}</div>`;
   d.onclick=e=>{if(e.target===d||e.target.closest("[data-close]"))return d.close();const b=e.target.closest("[data-id]"),x=e.target.closest("[data-x]");if(x){d.close();return done(null,x.dataset.x)}if(b){d.close();done(b.dataset.id)}};
   const q=d.querySelector(".sr");if(q)q.oninput=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);d.querySelectorAll(".dl>button").forEach(b=>b.hidden=!w.every(x=>b.dataset.s.includes(x)));d.querySelectorAll(".dl>h3").forEach(h=>h.hidden=!!w.length)};
-  d.showModal();d.scrollTop=0;
+  openDlg(title);
 }
 /* Weight and Volume take one currency (as banknotes) or metal; with a second one it's money, so Currency opens with both, as in the app */
 const isBulk=(c,u)=>c.cat!=="currency"&&!!(unitOf(c.cat,u)||[])[7];
@@ -2477,11 +2507,12 @@ const ICON={...APPICON.views,get dates(){return APPICON.views.dates+`<text x='12
   savings:"<path d='M7 3h10v3.6H7zM7 6.6C4.8 8 4 9.8 4 12v6c0 2.2 1 3.2 3.2 3.2h9.6c2.2 0 3.2-1 3.2-3.2v-6c0-2.2-.8-4-3-5.4'/><path d='M14.7 10.9c-.6-1.4-4-1.5-4.2.9-.1 1.5 1 2.8-.6 5.4h5M9.3 13.7h4.1'/>"};
 const icon=k=>`<svg viewBox="0 0 24 24" class="vi">${ICON[k]}</svg>`;
 const SECT=APPICON.sections;
+/* opens the dialog itself focused: no frame on its first button, no keyboard for its search box */
+function openDlg(label){const d=$("#dlg");d.tabIndex=-1;d.setAttribute("autofocus","");d.setAttribute("aria-label",label);d.onclose=()=>d.removeAttribute("aria-label");d.showModal();d.focus({preventScroll:true});d.scrollTop=0}
 function openMenu(){
   const d=$("#dlg"),cell=(k,n,ic,on)=>`<button type="button" data-id="${k}"${on?` aria-current="true"`:""}><svg viewBox="0 0 24 24" class="vi">${ic}</svg><span>${n}</span></button>`,sect=()=>`<div class="mg">${Object.keys(SECT).map(k=>{const c=catName.find(q=>q[0]===k);return cell("c:"+k,k==="interest"?t("Interest","Ставки"):t(c[1],c[2]),SECT[k],view==="convert"&&v().cat===k)}).join("")}</div>`;
-  d.setAttribute("aria-label",t("Calculators","Калькулятори"));d.onclose=()=>d.removeAttribute("aria-label");
   d.innerHTML=`<div class="mg">${MENU.map(k=>cell(k,t(...P[k].t),ICON[k],k===view)).join("")}</div>${HOMES.can()?`<button type="button" class="lnk hs" data-home="1">${t("Add to Home Screen","Додати на Початковий екран")}</button>`:""}`;
-  d.onclick=e=>{if(e.target===d)return d.close();if(e.target.closest("[data-home]"))return HOMES.show();const b=e.target.closest("[data-id]");if(!b)return;const k=b.dataset.id;if(k==="convert"){d.innerHTML=sect();return}d.close();if(k.startsWith("c:")){if(!S.convert)S.convert=newC();setCat(S.convert,k.slice(2));return go("convert")}if(k!==view)go(k)};d.showModal()}
+  d.onclick=e=>{if(e.target===d)return d.close();if(e.target.closest("[data-home]"))return HOMES.show();const b=e.target.closest("[data-id]");if(!b)return;const k=b.dataset.id;if(k==="convert"){d.innerHTML=sect();return}d.close();if(k.startsWith("c:")){if(!S.convert)S.convert=newC();setCat(S.convert,k.slice(2));return go("convert")}if(k!==view)go(k)};openDlg(t("Calculators","Калькулятори"))}
 /* ---------- Wiring ---------- */
 const newState=id=>id==="convert"?newC():id==="scientific"?newS():id==="rpn"?RPN.fresh():newA(id);
 function pressKey(k){const s=v();if(view==="convert")pressC(s,k);else if(view==="scientific")pressS(s,k);else if(view==="rpn")RPN.press(s,k);else pressA(view,s,k);if(P[view].app)drawA()}
@@ -2522,7 +2553,7 @@ function calcEvents(){
     if(m){e.preventDefault();pressKey(m)}else if(e.key==="="||e.key==="Enter"&&view==="scientific"&&!e.target.dataset.k){e.preventDefault();if(view==="scientific")commitSci()}
     else if(e.key==="ArrowDown"||e.key==="ArrowUp"){const s=v(),d=e.key==="ArrowDown"?1:-1;if(AV[view]){const l=AV[view].f.map(f=>f[0]).filter(k=>k!=="value");pickField(view,s,l[(l.indexOf(s.act)+d+l.length)%l.length])}else if(view==="convert")selRow(s,Math.max(0,Math.min(s.units.length-1,(s.act<0?0:s.act)-d)));e.preventDefault();drawA()}
   });
-  addEventListener("resize",()=>{if(P[view].app)view==="rpn"?drawA():fit();fitTitle()});setInterval(()=>{if(P[view].app&&(view==="metals"||view==="convert"&&v().cat==="currency")){if(document.visibilityState==="visible")rates();const n=$(".nt[data-refresh]");if(n)n.textContent=rateAge()}},6e4);
+  let side=land();addEventListener("resize",()=>{const turned=side!==land();side=land();if(P[view].app)turned||view==="rpn"?drawA():fit();else placeSide();fitTitle()});setInterval(()=>{if(P[view].app&&(view==="metals"||view==="convert"&&v().cat==="currency")){if(document.visibilityState==="visible")rates();const n=$(".nt[data-refresh]");if(n)n.textContent=rateAge()}},6e4);
 }
 /* ---------- Links ---------- */
 const numQ=x=>+(+x.toPrecision(12));
@@ -2663,35 +2694,33 @@ function pbDraw(n,rnd=Math.random){                                             
 const pbPct=p=>p>.999?">99.9%":pc(p*100),pbBig=n=>n>=1e9?+(n/1e9).toPrecision(3)+t("bn"," млрд"):n>=1e6?+(n/1e6).toPrecision(3)+t("m"," млн"):Math.round(+n.toPrecision(3)).toLocaleString("en-GB");
 const pbOdds=p=>p>=.01?pbPct(p):t("1 in ","1 з ")+pbBig(1/p);
 MENU.push("bonds");ICON.bonds="<path d='M2.4 6.2h19.2v3.6a2.3 2.3 0 0 0 0 4.4v3.6H2.4v-3.6a2.3 2.3 0 0 0 0-4.4z'/><path d='M12 8.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z'/>";
-P.bonds={t:["Bonds","Облігації"],long:["Premium Bonds","Преміальні облігації"],
-f:F([N("amount","Amount in Premium Bonds (£)","Сума в преміальних облігаціях (£)",1000,PB.min,PB.max,PB.step,{whole:1,ok:x=>x%PB.step?t("Use steps of £25.","Сума має ділитися на £25."):""})]),
+P.bonds={t:["Bonds","Облігації"],long:["Premium Bonds","Преміальні облігації"],sub:["£25 to £50,000 per person","від £25 до £50 000 на людину"],
+f:F([N("amount","Amount per person (£)","Сума на людину (£)",1000,PB.min,PB.max,PB.step,{whole:1,ok:x=>x%PB.step?t("Use steps of £25.","Сума має ділитися на £25."):""}),
+  SEG("people","Household size","Скільки людей","1",()=>[["1","×1"],["2","×2"],["3","×3"]])]),
 form(){const b=(a,x)=>`<button type="button" data-do="${a}">${x}</button>`;
-  return card("",fs("amount!")+`<div class="segbox" style="margin-top:10px"><div class="seg">${b("step:-1","− £25")}${b("step:1","+ £25")}</div><div class="seg" style="margin-top:4px;display:grid;grid-template-columns:repeat(3,1fr)">${[100,1000,5000,10000,25000,50000].map(x=>b("set:"+x,kfmt(x))).join("")}</div></div>
-<p class="note">${t("From £25 to £50,000 each. Prizes are tax-free.","Від £25 до £50 000 на людину. Виграші не оподатковуються.")}</p>`)},
+  return card("",fs("amount!")+`<div class="segbox" style="margin:10px 0"><div class="seg">${b("step:-1","− £25")}${b("step:1","+ £25")}</div></div>`+fs("people")+`<p class="note">${t("Prizes are tax-free.","Виграші не оподатковуються.")}</p>`)},
 out(s){
-  const n=s.amount,Y=n*12,any=k=>pbChance(k,PB.count),m=pbSpread(n),y=pbSpread(Y),avg=k=>k*PB.fund/PB.bonds,num=k=>{const x=k*PB.count/PB.bonds;return nf(x,x<.1?4:2)},money=x=>"£"+x.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2}),every=PB.odds/n,typ=y(.5);
-  if(!this.sim||this.sim.n!==n)this.sim={n,draws:0,won:0,prizes:0,last:null};
-  $$("#form [data-do^='set:']").forEach(b=>b.setAttribute("aria-pressed",b.dataset.do==="set:"+n));
-  disp(t("Chance of a prize, month · year","Шанс виграти, місяць · рік"),pbPct(any(n))+" · "+pbPct(any(Y)));
-  const wait=every<1?t(`about ${nf(1/every,1)} prizes a month`,`приблизно ${nf(1/every,1)} виграшу на місяць`):every<24?t(`about one prize every ${nf(every,1)} months`,`приблизно один виграш на ${nf(every,1)} міс`):t(`about one prize every ${nf(every/12,every<120?1:0)} years`,`приблизно один виграш на ${nf(every/12,every<120?1:0)} р`);
-  out(card(t("What to expect","Чого очікувати"),`<p>${t(`With ${gbp(n)}, ${wait} on average.`,`Якщо вкласти ${gbp(n)}, у середньому буде ${wait}.`)}</p>`+grid(["",t("A month","За місяць"),t("A year","За рік")],[
-      [t("Chance of any prize","Шанс на будь-який виграш"),pbPct(any(n)),pbPct(any(Y))],[t("Average number of prizes","Середня кількість виграшів"),num(n),num(Y)],[t("Average winnings","Середній виграш"),money(avg(n)),money(avg(Y))],
-      [t("Typical winnings (half win less, half more)","Типовий виграш (половина виграє менше, половина більше)"),gbp(m(.5)),gbp(typ)],[t("Unlucky 1 in 10 win at most","Найменш щасливі 10% виграють не більше ніж"),gbp(m(.1)),gbp(y(.1))],[t("Lucky 1 in 10 win at least","Найщасливіші 10% виграють щонайменше"),gbp(m(.9)),gbp(y(.9))]])
-      +`<p class="note">${t(`The average is ${pc(avg(Y)/n*100,2)} a year, but big prizes that few people win pull it up. A typical year here returns ${pc(typ/n*100,2)}.`,`Середня дохідність ${pc(avg(Y)/n*100,2)} на рік, але її підвищують великі призи, які виграють одиниці. Типовий рік тут дає ${pc(typ/n*100,2)}.`)}</p>`)
-    +card(t("Try your luck","Випробуй удачу"),`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="key" style="padding:0 6px" data-do="rand:1">${t("Rand month","Rand місяць")}</button><button type="button" class="key" style="padding:0 6px" data-do="rand:12">${t("Rand year","Rand рік")}</button></div><div id="sim" aria-live="polite">${this.simHTML()}</div>`)
-    +card(t("Chance of each prize","Шанс на кожен приз"),grid([t("Prize and how many","Приз і кількість"),t("A month","За місяць"),t("A year","За рік")],PB.prizes.map(([p,c])=>[`${kfmt(p)}<br><span class="mut">× ${c.toLocaleString("en-GB")}</span>`,pbOdds(pbChance(n,c)),pbOdds(pbChance(Y,c))])).replace('class="scroll"','class="scroll" style="max-height:none"')
+  const n=s.amount*(+s.people||1),Y=n*12,any=k=>pbChance(k,PB.count),m=pbSpread(n),y=pbSpread(Y),avg=k=>k*PB.fund/PB.bonds,num=k=>{const x=k*PB.count/PB.bonds;return nf(x,x<.1?4:2)},money=x=>"£"+x.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const two=(a,b)=>`${a}<br><span class="mut">${b}</span>`,yld=(x,f=gbp)=>two(f(x),pc(x/n*100,2)),odd=p=>{const o=t("1 in ","1 з ")+pbBig(1/p);return p>=.5?pbPct(p):p>=.01?two(pbPct(p),o):two(o,p<1e-4?"<0.01%":nf(p*100,2)+"%")};
+  const table=(a,l)=>grid([a,t("A month","За місяць"),t("A year","За рік")],l).replace('class="scroll"><table class="data"','><table class="data my"');
+  if(this.sim&&this.sim.n!==n)this.sim=null;
+  disp(t("Chance of a prize, month · year","Шанс виграти, місяць · рік")+(n>s.amount?" · "+gbp(n):""),pbPct(any(n))+" · "+pbPct(any(Y)));
+  out(card(t("Odds","Шанси"),table("",[
+      [t("Chance of any prize","Шанс на будь-який виграш"),pbPct(any(n)),pbPct(any(Y))],[t("Average number of prizes","Середня кількість виграшів"),num(n),num(Y)],[t("Average winnings","Середній виграш"),money(avg(n)),yld(avg(Y),money)],
+      [t("Typical winnings (half win less, half more)","Типовий виграш (половина виграє менше, половина більше)"),gbp(m(.5)),yld(y(.5))],[t("Unlucky 1 in 10 win at most","Найменш щасливі 10% виграють не більше ніж"),gbp(m(.1)),yld(y(.1))],[t("Lucky 1 in 10 win at least","Найщасливіші 10% виграють щонайменше"),gbp(m(.9)),yld(y(.9))]])
+      +`<p class="note">${t("Big prizes that few people win pull the average up.","Середнє підвищують великі призи, які виграють одиниці.")}</p>`)
+    +card("",`<div id="sim">${this.simHTML()}</div>`)
+    +card(t("Chance of each prize","Шанс на кожен приз"),table(t("Prize and how many","Приз і кількість"),PB.prizes.map(([p,c])=>[two(kfmt(p),"× "+c.toLocaleString("en-GB")),odd(pbChance(n,c)),odd(pbChance(Y,c))]))
       +`<p class="note">${t(`Chance of at least one prize of that size. Based on the ${PB.en} draw: ${PB.count.toLocaleString("en-GB")} prizes worth ${gbp(PB.fund)}, ${PB.odds.toLocaleString("en-GB")} to 1 for each £1 bond, ${PB.rate}% prize fund rate.`,`Шанс виграти хоча б один такий приз. За розіграшем ${PB.uk}: ${PB.count.toLocaleString("en-GB")} призів на ${gbp(PB.fund)}, шанс 1 до ${PB.odds.toLocaleString("en-GB")} на кожну облігацію в £1, призова ставка ${PB.rate}%.`)}</p>`)
-    +card("",more(t("How it works","Як це працює"),li([t("Every £1 is a separate bond with the same chance in each monthly draw.","Кожен £1 це окрема облігація з однаковим шансом у кожному щомісячному розіграші."),t("New bonds enter the draw after one full month. This page treats all your bonds as already in it.","Нові облігації беруть участь після одного повного місяця. Тут вважається, що всі вже беруть участь."),t("A year is 12 draws with the same amount, without reinvesting prizes.","Рік це 12 розіграшів з тією самою сумою, без повторного вкладання виграшів."),t("NS&amp;I can change the odds and the number of prizes at any time.","NS&amp;I може будь-коли змінити шанси й кількість призів."),t("The random draw uses the same odds and prizes as the table. It is not a forecast.","Випадковий розіграш використовує ті самі шанси й призи, що й таблиця. Це не прогноз.")]),"how")));
+    +card("",more(t("How it works","Як це працює"),li([t("Every £1 is a separate bond with the same chance in each monthly draw.","Кожен £1 це окрема облігація з однаковим шансом у кожному щомісячному розіграші."),t("New bonds enter the draw after one full month. This page treats all your bonds as already in it.","Нові облігації беруть участь після одного повного місяця. Тут вважається, що всі вже беруть участь."),t("A year is 12 draws with the same amount, without reinvesting prizes.","Рік це 12 розіграшів з тією самою сумою, без повторного вкладання виграшів."),t("The percentages in the year column are winnings as a share of the amount held.","Відсотки в колонці «За рік» це виграш як частка від суми."),t("NS&amp;I can change the odds and the number of prizes at any time.","NS&amp;I може будь-коли змінити шанси й кількість призів."),t("The random draw uses the same odds and prizes as the table. It is not a forecast.","Випадковий розіграш використовує ті самі шанси й призи, що й таблиця. Це не прогноз.")]),"how")));
 },
-simHTML(){const s=this.sim,sum=l=>l.reduce((a,x)=>a+x,0),list=l=>l.length?l.map(x=>gbp(x)).join(" + "):"–";
-  if(!s.last)return `<p class="note">${t("Makes a random draw with the real odds and prizes for your amount.","Робить випадковий розіграш зі справжніми шансами й призами для твоєї суми.")}</p>`;
-  const L=s.last,tot=sum(L.flat()),won=L.flat().length;
-  return `<p style="margin:14px 0 4px"><b style="font-weight:300;font-size:2.4rem;line-height:1.1">${gbp(tot)}</b> <span class="mut">${won?(L.length>1?t("won this year","виграно за рік"):t("won this month","виграно за місяць")):L.length>1?t("no prizes this year","без виграшів за рік"):t("no prize this month","без виграшу цього місяця")}</span></p>`
-    +(L.length>1?(won?rowsT(L.map((l,i)=>[t("Month ","Місяць ")+(i+1),`<span style="white-space:normal">${list(l)}</span>`])):""):won>1?`<p>${list(L[0])}</p>`:"")
-    +`<p class="note">${t(`So far: ${s.draws} monthly draw${s.draws===1?"":"s"}, ${s.prizes} prize${s.prizes===1?"":"s"}, ${gbp(s.won)} won. The average for that many draws is ${gbp(s.n*s.draws*PB.fund/PB.bonds)}.`,`Разом: місячних розіграшів ${s.draws}, виграшів ${s.prizes}, виграно ${gbp(s.won)}. Середнє для такої кількості розіграшів ${gbp(s.n*s.draws*PB.fund/PB.bonds)}.`)} <button type="button" class="lnk" data-do="clear">${t("Start again","Почати спочатку")}</button></p>`},
+/* Rand: twelve monthly draws as bars, with the year's total and yield beside the key */
+simHTML(){const s=this.sim,tot=s?s.m.reduce((a,x)=>a+x,0):0,top=s?Math.max(...s.m):0,now=new Date(),mon=i=>new Date(now.getFullYear(),now.getMonth()+1+i,1).toLocaleDateString(lang==="uk"?"uk-UA":"en-GB",{month:"short"}).replace(".","").slice(0,3),sh=x=>x>=1000?kfmt(x):gbp(x);
+  return `<div class="rd"><button type="button" class="key" data-do="rand">Rand</button><div aria-live="polite">${s?`<b>${gbp(tot)}</b> <span class="mut">${t(`${pc(tot/s.n*100,2)} a year`,`${pc(tot/s.n*100,2)} на рік`)}</span>`:`<span class="mut">${t("12 random months with the real odds","12 випадкових місяців зі справжніми шансами")}</span>`}</div></div>`
+    +(s?`<div class="rb" role="img" aria-label="${s.m.map((x,i)=>mon(i)+" "+gbp(x)).join(", ")}">${s.m.map((x,i)=>`<div${x?"":' class="z"'}>${x?`<b>${sh(x)}</b>`:"0"}<i style="height:${x?Math.max(2,x/top*145).toFixed(1):1}px"></i><span>${mon(i)}</span></div>`).join("")}</div>`:"")},
 act(a){const [k,x]=a.split(":"),s=v();
-  if(k==="rand"||k==="clear"){const q=this.sim;if(k==="clear")this.sim={n:q.n,draws:0,won:0,prizes:0,last:null};else{q.last=Array.from({length:+x},()=>pbDraw(q.n));const l=q.last.flat();q.draws+=+x;q.prizes+=l.length;q.won+=l.reduce((a,b)=>a+b,0)}$("#sim").innerHTML=this.simHTML();return}
-  const now=isFinite(s.amount)&&s.amount!==null?s.amount:0,to=k==="set"?+x:x==="1"?(Math.floor(now/PB.step)+1)*PB.step:(Math.ceil(now/PB.step)-1)*PB.step;
+  if(k==="rand"){const n=s.amount*(+s.people||1);this.sim={n,m:Array.from({length:12},()=>pbDraw(n).reduce((a,b)=>a+b,0))};$("#sim").innerHTML=this.simHTML();$("#sim .key").focus({preventScroll:true});return}
+  const now=isFinite(s.amount)&&s.amount!==null?s.amount:0,to=x==="1"?(Math.floor(now/PB.step)+1)*PB.step:(Math.ceil(now/PB.step)-1)*PB.step;
   s.amount=Math.max(PB.min,Math.min(PB.max,to));$("#f-amount").value=showNum(s.amount);update();
 }};
 
